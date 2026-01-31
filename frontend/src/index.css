@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tg-theme-bg-color: #1a1a2e;
+  --tg-theme-secondary-bg-color: #16213e;
+  --tg-theme-text-color: #ffffff;
+  --tg-theme-hint-color: #8b949e;
+  --tg-theme-link-color: #64b5f6;
+  --tg-theme-button-color: #3390ec;
+  --tg-theme-button-text-color: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--tg-theme-bg-color);
+  color: var(--tg-theme-text-color);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tg-theme-hint-color);
+  border-radius: 2px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+/* Card styles */
+.card {
+  @apply bg-telegram-secondary rounded-2xl p-4;
+}
+
+.card-dark {
+  @apply bg-[#0f1629] rounded-2xl p-6;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-telegram-button text-telegram-buttonText font-medium py-3 px-6 rounded-xl transition-all duration-200 hover:opacity-90 active:scale-95;
+}
+
+.btn-secondary {
+  @apply bg-telegram-secondary text-telegram-text font-medium py-3 px-6 rounded-xl transition-all duration-200 hover:bg-opacity-80;
+}
+
+/* Star icon */
+.star-gold {
+  color: #FFD700;
+  filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.5));
+}
+
+.star-blue {
+  color: #4FC3F7;
+  filter: drop-shadow(0 0 4px rgba(79, 195, 247, 0.5));
+}
+
+/* Navigation */
+.nav-item {
+  @apply flex flex-col items-center justify-center py-2 px-4 text-telegram-hint transition-colors duration-200;
+}
+
+.nav-item.active {
+  @apply text-telegram-button;
+}
+
+/* Modal */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end justify-center;
+}
+
+.modal-content {
+  @apply bg-telegram-secondary rounded-t-3xl w-full max-w-md p-6 animate-fade-in;
+}
+
+/* List item */
+.list-item {
+  @apply flex items-center justify-between py-3 px-4 bg-telegram-secondary rounded-xl hover:bg-opacity-80 transition-colors duration-200 cursor-pointer;
+}
